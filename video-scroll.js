@@ -7,6 +7,7 @@
   // Quem pediu menos movimento no sistema vê só a foto, sem o efeito.
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+  const portrait = window.matchMedia('(max-aspect-ratio: 1/1)');
   let current = 0;
   let running = false;
 
@@ -22,7 +23,10 @@
     if (settled) current = target;
 
     // O texto some enquanto o disparo acontece e volta no alvo.
-    section.classList.toggle('is-playing', current > 0.12 && current < 0.88);
+    section.classList.toggle('is-playing', current > 0.08 && current < 0.97);
+
+    // Em tela em pé as laterais são cortadas: o foco vai do atirador (30%) ao alvo (50%).
+    video.style.objectPosition = portrait.matches ? `${30 + 20 * Math.min(1, current / 0.35)}% 50%` : '';
 
     let pending = false;
     if (video.duration) {
