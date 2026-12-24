@@ -48,14 +48,19 @@
   </header>
 
   <!-- PÁGINA: HOME -->
+  <!-- VÍDEO INICIAL CONTROLADO PELA ROLAGEM.
+       Para trocar o vídeo, substitua o arquivo assets/video-inicio.mp4 -->
   <section id="hero" class="hero-section">
-    <div class="container hero-content">
-      <span class="badge">Centro de Treinamento Tático Premium</span>
-      <h1>A Referência Definitiva em <span>Instrução Tática</span></h1>
-      <p>Você busca um ambiente profissional, com infraestrutura de ponta e profissionais experientes para desenvolver suas habilidades de tiro? A APEX oferece tudo isso. Segurança, Precisão e Responsabilidade. O seu ponto de apoio na instrução tática com instrutores credenciados pela Polícia Federal e Exército Brasileiro.</p>
-      <div class="hero-buttons">
-        <a href="https://wa.me/5584999990000" class="btn btn-primary"><i class="fa-brands fa-whatsapp"></i> Falar com Especialista</a>
-        <a href="#diferenciais" class="btn btn-secondary">Conheça o Clube</a>
+    <div class="video-frame">
+      <video data-src="./assets/video-inicio.mp4" poster="./assets/hero_apex.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+      <div class="container hero-content">
+        <span class="badge">Centro de Treinamento Tático Premium</span>
+        <h1>A Referência Definitiva em <span>Instrução Tática</span></h1>
+        <p>Você busca um ambiente profissional, com infraestrutura de ponta e profissionais experientes para desenvolver suas habilidades de tiro? A APEX oferece tudo isso. Segurança, Precisão e Responsabilidade. O seu ponto de apoio na instrução tática com instrutores credenciados pela Polícia Federal e Exército Brasileiro.</p>
+        <div class="hero-buttons">
+          <a href="https://wa.me/5584999990000" class="btn btn-primary"><i class="fa-brands fa-whatsapp"></i> Falar com Especialista</a>
+          <a href="#diferenciais" class="btn btn-secondary">Conheça o Clube</a>
+        </div>
       </div>
     </div>
   </section>
@@ -373,5 +378,6 @@
     <i class="fa-brands fa-whatsapp"></i>
   </a>
 
+  <script src="./video-scroll.js"></script>
 </body>
 </html>
