@@ -169,7 +169,11 @@ section { padding: 6rem 0; }
 
 /* HERO */
 .hero-section { padding: 0; }
-.hero-section.scrub { height: 500vh; } /* quanto maior, mais devagar o vídeo passa */
+.hero-section.scrub { height: 800vh; } /* quanto maior, mais devagar o vídeo passa */
+/* O restante do site sobe por cima da tela já escura, depois que a câmera entra no furo. */
+.hero-section.scrub + section { position: relative; z-index: 2; margin-top: -100vh; scroll-margin-top: 40px; }
+/* Interior do furo: cresce até cobrir a tela, na mesma cor da seção seguinte. */
+.hole-fill { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 .video-frame {
   position: relative;
   min-height: 100vh;
