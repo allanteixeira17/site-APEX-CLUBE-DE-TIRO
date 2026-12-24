@@ -168,35 +168,35 @@ section { padding: 6rem 0; }
 .center .divider { margin: 1rem auto 2rem auto; }
 
 /* HERO */
-.hero-section { height: 400vh; padding: 0; } /* quanto maior, mais devagar o vídeo passa */
+.hero-section { padding: 0; }
+.hero-section.scrub { height: 500vh; } /* quanto maior, mais devagar o vídeo passa */
 .video-frame {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
+  position: relative;
+  min-height: 100vh;
   overflow: hidden;
   display: flex;
-  align-items: center;
-  padding-top: 80px;
+  align-items: flex-end;
+  padding: 140px 0 8vh 0;
 }
+.scrub .video-frame { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; }
 .video-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* Em tela em pé, começa no atirador; o script leva o foco até o alvo. */
 @media (max-aspect-ratio: 1/1) { .video-frame video { object-position: 30% 50%; } }
-.video-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(10, 10, 10, 0.6), rgba(10, 10, 10, 0.8)); transition: opacity 0.6s; }
-.video-frame .hero-content { position: relative; z-index: 1; transition: opacity 0.6s, visibility 0.6s; }
-.is-playing .video-frame::after { opacity: 0.15; }
-.is-playing .hero-content { opacity: 0; visibility: hidden; }
-@media (prefers-reduced-motion: reduce) {
-  .hero-section { height: auto; }
-  .video-frame { position: relative; }
-  .video-frame video { display: block; }
-}
-.hero-content { max-width: 800px; text-align: center; }
-.hero-content h1 { font-size: 4rem; text-transform: uppercase; margin: 1rem 0; }
+/* Escurece só o canto de baixo, onde fica o texto. */
+.video-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 10, 10, 0.92), rgba(10, 10, 10, 0.45) 40%, transparent 70%); }
+
+.hero-content { position: relative; z-index: 1; display: grid; gap: 2rem; }
+.scrub .hero-content { gap: 0; }
+.cap { max-width: 640px; }
+.scrub .cap { grid-area: 1 / 1; align-self: end; }
+.hero-content h1, .hero-content h2 { text-transform: uppercase; text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6); }
+.hero-content h1 { font-size: 3.5rem; margin: 1rem 0; }
 .hero-content h1 span { color: var(--color-primary); }
-.hero-content p { font-size: 1.1rem; max-width: 600px; margin: 0 auto 2rem auto; color: #D4D4D8; }
+.hero-content h2 { font-size: 3rem; margin-bottom: 0.75rem; }
+.hero-content p { font-size: 1.15rem; color: #E4E4E7; margin-bottom: 0; }
+.hero-content .scroll-hint { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; }
 .badge { display: inline-block; padding: 0.5rem 1rem; background: rgba(203, 160, 82, 0.15); color: var(--color-accent); border: 1px solid var(--color-accent); font-weight: 600; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; border-radius: 4px; }
-.hero-buttons { display: flex; gap: 1rem; justify-content: center; }
+.hero-buttons { display: flex; gap: 1rem; margin-top: 1.5rem; }
 
 /* CARDS E LISTAS */
 .card { background: var(--color-surface); padding: 2rem; border-radius: 8px; border: 1px solid var(--color-border); transition: var(--transition); }
@@ -269,11 +269,12 @@ footer ul li a:hover { color: var(--color-primary); }
   .grid-2, .grid-3, .pricing-table { grid-template-columns: 1fr; }
   .reverse-mobile { flex-direction: column-reverse; display: flex; }
   .hero-content h1 { font-size: 3rem; }
-  .video-frame { padding-top: 120px; }
   .nav-links { display: none; }
 }
 @media (max-width: 600px) {
+  .video-frame { padding-bottom: 110px; } /* deixa o botão do WhatsApp livre */
   .hero-content h1 { font-size: 2.2rem; }
-  .hero-content p { font-size: 0.95rem; margin-bottom: 1.25rem; }
+  .hero-content h2 { font-size: 1.9rem; }
+  .hero-content p { font-size: 1rem; }
   .hero-content .badge { font-size: 0.7rem; }
 }

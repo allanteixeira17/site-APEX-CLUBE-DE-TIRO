@@ -8,6 +8,22 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const portrait = window.matchMedia('(max-aspect-ratio: 1/1)');
+  const caps = [...section.querySelectorAll('.cap')].map(el => ({ el, from: +el.dataset.from, to: +el.dataset.to }));
+  const FADE = 0.04; // trecho da rolagem usado para o texto entrar e sair
+  section.classList.add('scrub');
+
+  // O texto sobe enquanto aparece e continua subindo ao sair, junto com a rolagem.
+  function drawCaps(p) {
+    for (const { el, from, to } of caps) {
+      const enter = from === 0 ? 1 : Math.min(1, Math.max(0, (p - from) / FADE));
+      const leave = to === 1 ? 0 : Math.min(1, Math.max(0, (p - to + FADE) / FADE));
+      const opacity = enter * (1 - leave);
+      el.style.opacity = opacity;
+      el.style.transform = `translateY(${(1 - enter) * 40 - leave * 40}px)`;
+      el.style.visibility = opacity > 0 ? 'visible' : 'hidden';
+    }
+  }
+
   let current = 0;
   let running = false;
 
@@ -22,8 +38,7 @@
     const settled = Math.abs(target - current) < 0.001;
     if (settled) current = target;
 
-    // O texto some enquanto o disparo acontece e volta no alvo.
-    section.classList.toggle('is-playing', current > 0.08 && current < 0.97);
+    drawCaps(current);
 
     // Em tela em pé as laterais são cortadas: o foco vai do atirador (30%) ao alvo (50%).
     video.style.objectPosition = portrait.matches ? `${30 + 20 * Math.min(1, current / 0.35)}% 50%` : '';
@@ -45,6 +60,8 @@
     requestAnimationFrame(tick);
   }
 
+  drawCaps(0);
+  start(); // caso a página abra já rolada
   video.addEventListener('loadedmetadata', start);
   window.addEventListener('scroll', start, { passive: true });
   window.addEventListener('resize', start);
